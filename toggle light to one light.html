@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toggle Light </title>
+</head>
+<body>
+
+<h2>Click the button to turn the light on or off</h2>
+
+<!-- Light bulb image -->
+<img id="myImage" src="https://www.w3schools.com/js/pic_bulboff.gif" style="width:100px">
+
+<br><br>
+
+<!-- toggle Button to control the light -->
+<button onclick="toggleLight()">Toggle Light</button>
+
+<script>
+  let isOn = false;
+
+  function toggleLight() {
+    const bulb = document.getElementById('myImage');
+    if (isOn) {
+      bulb.src = 'https://www.w3schools.com/js/pic_bulboff.gif';
+    } else {
+      bulb.src = 'https://www.w3schools.com/js/pic_bulbon.gif';
+    }
+    //The line isOn = !isOn; is a clever little trick in JavaScript — it toggles a boolean value between true and false.
+    isOn = !isOn;
+    document.body.style.backgroundColor = isOn ? 'white' : 'powderblue';
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    img {
+      width: 120px;
+      margin: 10px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>My Interactive Dashboard</h2>
+
+  <!-- Text Output -->
+  <p id="textOutput">Welcome!</p>
+
+  <!-- Number Output -->
+  <p id="numberOutput">0</p>
+
+  <!-- Image Output -->
+  <img id="imageOutput" src="https://www.w3schools.com/js/pic_bulboff.gif">
+
+  <br><br>
+
+  <!-- Buttons -->
+  <button onclick="updateText()">Update Text</button>
+  <button onclick="updateNumber()">Update Number</button>
+  <button onclick="toggleImage()">Toggle Image</button>
+
+  <script>
+    let isLightOn = false;
+    let count = 0;
+
+    function updateText() {
+      document.getElementById('textOutput').innerHTML = 'Hello, JavaScript World!';
+    }
+
+    function updateNumber() {
+      count += 1;
+      document.getElementById('numberOutput').innerHTML = count;
+    }
+
+    function toggleImage() {
+      const bulb = document.getElementById('imageOutput');
+      if (isLightOn) {
+        bulb.src = 'https://www.w3schools.com/js/pic_bulboff.gif';
+      } else {
+        bulb.src = 'https://www.w3schools.com/js/pic_bulbon.gif';
+      }
+      isLightOn = !isLightOn; // Toggle the state
+    }
+  </script>
+
+</body>
+</html>
